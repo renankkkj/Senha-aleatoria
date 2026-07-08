@@ -6,10 +6,14 @@ const useLowercaseCheckbox = document.getElementById('useLowercase');
 const useUppercaseCheckbox = document.getElementById('useUppercase');
 const generateBtn = document.getElementById('generateBtn');
 const copyBtn = document.getElementById('copyBtn');
+const refreshBtn = document.getElementById('refreshBtn');
 const passwordDisplay = document.getElementById('passwordDisplay');
 const copyMessage = document.getElementById('copyMessage');
 const passwordStrength = document.getElementById('passwordStrength');
 const strengthIndicator = document.getElementById('strengthIndicator');
+const lengthValue = document.getElementById('lengthValue');
+const lengthIndicator = document.getElementById('lengthIndicator');
+const strengthPercentage = document.getElementById('strengthPercentage');
 
 // Caracteres disponíveis
 const lowercase = 'abcdefghijklmnopqrstuvwxyz';
@@ -20,6 +24,15 @@ const specialChars = '!@#$%^&*()_+-=[]{}|;:,.<>?';
 // Event listeners
 generateBtn.addEventListener('click', generatePassword);
 copyBtn.addEventListener('click', copyPassword);
+refreshBtn.addEventListener('click', generatePassword);
+passwordLengthInput.addEventListener('input', updateLengthValue);
+passwordLengthInput.addEventListener('change', generatePassword);
+
+// Atualizar valor do comprimento em tempo real
+function updateLengthValue() {
+    const value = passwordLengthInput.value;
+    lengthValue.textContent = value;
+}
 
 // Gerar senha
 function generatePassword() {
@@ -55,14 +68,19 @@ function generatePassword() {
         password += characters[randomIndex];
     }
 
-    // Exibir senha
-    passwordDisplay.value = password;
+    // Exibir senha com animação
+    passwordDisplay.style.animation = 'none';
+    setTimeout(() => {
+        passwordDisplay.value = password;
+        passwordDisplay.style.animation = 'slideIn 0.3s ease';
+        lengthIndicator.textContent = `(${length})`;
+        
+        // Limpar mensagem de cópia
+        copyMessage.textContent = '';
 
-    // Limpar mensagem de cópia
-    copyMessage.textContent = '';
-
-    // Calcular força da senha
-    calculatePasswordStrength(password);
+        // Calcular força da senha
+        calculatePasswordStrength(password);
+    }, 50);
 }
 
 // Calcular força da senha
@@ -71,9 +89,9 @@ function calculatePasswordStrength(password) {
     const length = password.length;
 
     // Aumentar força com base no comprimento
-    if (length >= 8) strength += 25;
-    if (length >= 12) strength += 25;
-    if (length >= 16) strength += 25;
+    if (length >= 8) strength += 20;
+    if (length >= 12) strength += 20;
+    if (length >= 16) strength += 20;
 
     // Verificar tipos de caracteres
     if (/[a-z]/.test(password)) strength += 10;
@@ -81,8 +99,13 @@ function calculatePasswordStrength(password) {
     if (/[0-9]/.test(password)) strength += 15;
     if (/[!@#$%^&*()_+\-=\[\]{}|;:,.<>?]/.test(password)) strength += 15;
 
+    // Verificar caracteres repetidos (penalizar)
+    const charCount = new Set(password).size;
+    if (charCount < length * 0.5) strength -= 10;
+
     // Limitar força a 100
     strength = Math.min(strength, 100);
+    strength = Math.max(strength, 0);
 
     // Atualizar indicador visual
     updateStrengthIndicator(strength);
@@ -116,14 +139,11 @@ function updateStrengthIndicator(strength) {
     passwordStrength.textContent = strengthText;
     strengthIndicator.classList.add(strengthClass);
     
-    // Atualizar a largura do indicador
-    const strengthLevels = {
-        'weak': 25,
-        'medium': 50,
-        'strong': 75,
-        'very-strong': 100
-    };
-    strengthIndicator.style.width = strengthLevels[strengthClass] + '%';
+    // Atualizar a largura do indicador com animação
+    strengthIndicator.style.width = strength + '%';
+    
+    // Atualizar percentual
+    strengthPercentage.textContent = strength + '%';
 }
 
 // Copiar senha para a área de transferência
@@ -136,15 +156,24 @@ function copyPassword() {
     }
 
     navigator.clipboard.writeText(password).then(() => {
-        copyMessage.textContent = '✓ Copiado para a área de transferência!';
+        copyMessage.textContent = '✓ Copiado com sucesso!';
         
-        // Limpar mensagem após 2 segundos
+        // Animação do botão
+        copyBtn.style.transform = 'scale(0.95)';
+        setTimeout(() => {
+            copyBtn.style.transform = 'translateY(-3px)';
+        }, 100);
+        
+        // Limpar mensagem após 3 segundos
         setTimeout(() => {
             copyMessage.textContent = '';
-        }, 2000);
+        }, 3000);
     }).catch(err => {
         console.error('Erro ao copiar:', err);
-        alert('Erro ao copiar a senha');
+        copyMessage.textContent = '✗ Erro ao copiar';
+        setTimeout(() => {
+            copyMessage.textContent = '';
+        }, 3000);
     });
 }
 
@@ -155,7 +184,58 @@ passwordLengthInput.addEventListener('keypress', (e) => {
     }
 });
 
+// Adicionar transição suave ao trocar checkboxes
+document.querySelectorAll('.checkbox-label input[type="checkbox"]').forEach(checkbox => {
+    checkbox.addEventListener('change', () => {
+        generatePassword();
+    });
+});
+
 // Gerar uma senha inicial quando o DOM estiver pronto
 document.addEventListener('DOMContentLoaded', () => {
     generatePassword();
+    createStarEffect();
 });
+
+// Efeito de estrelas aleatórias no fundo
+function createStarEffect() {
+    const starsContainer = document.querySelector('.stars');
+    if (!starsContainer) return;
+
+    for (let i = 0; i < 50; i++) {
+        const star = document.createElement('div');
+        star.style.position = 'fixed';
+        star.style.width = Math.random() * 3 + 'px';
+        star.style.height = star.style.width;
+        star.style.background = 'white';
+        star.style.borderRadius = '50%';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.opacity = Math.random() * 0.7 + 0.3;
+        star.style.pointerEvents = 'none';
+        star.style.zIndex = 0;
+        star.style.animation = `twinkle ${Math.random() * 3 + 2}s infinite`;
+        starsContainer.appendChild(star);
+    }
+}
+
+// Adicionar estilos de animação no head
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes twinkle {
+        0%, 100% { opacity: 0.3; }
+        50% { opacity: 1; }
+    }
+`;
+document.head.appendChild(style);
