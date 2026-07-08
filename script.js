@@ -115,6 +115,15 @@ function updateStrengthIndicator(strength) {
     passwordStrength.classList.add(strengthClass);
     passwordStrength.textContent = strengthText;
     strengthIndicator.classList.add(strengthClass);
+    
+    // Atualizar a largura do indicador
+    const strengthLevels = {
+        'weak': 25,
+        'medium': 50,
+        'strong': 75,
+        'very-strong': 100
+    };
+    strengthIndicator.style.width = strengthLevels[strengthClass] + '%';
 }
 
 // Copiar senha para a área de transferência
@@ -146,7 +155,7 @@ passwordLengthInput.addEventListener('keypress', (e) => {
     }
 });
 
-// Gerar uma senha inicial ao carregar
-window.addEventListener('load', () => {
+// Gerar uma senha inicial quando o DOM estiver pronto
+document.addEventListener('DOMContentLoaded', () => {
     generatePassword();
 });
