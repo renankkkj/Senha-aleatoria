@@ -8,50 +8,102 @@
 </head>
 <body>
     <div class="container">
+        <div class="stars"></div>
+        
         <div class="card">
-            <h1>🔐 Gerador de Senhas</h1>
-            
+            <div class="card-header">
+                <h1>🔐 Gerador de Senhas</h1>
+                <p class="subtitle">Crie senhas fortes e seguras instantaneamente</p>
+            </div>
+
             <div class="form-group">
-                <label for="passwordLength">Número de Caracteres:</label>
-                <input type="number" id="passwordLength" min="4" max="128" value="12" placeholder="Digite o número de caracteres">
+                <div class="length-input-wrapper">
+                    <label for="passwordLength">
+                        <span>Número de Caracteres:</span>
+                        <span class="length-value" id="lengthValue">12</span>
+                    </label>
+                    <input type="range" id="passwordLength" min="4" max="128" value="12" class="range-slider">
+                    <div class="range-labels">
+                        <span>4</span>
+                        <span>128</span>
+                    </div>
+                </div>
             </div>
 
             <div class="checkbox-group">
                 <label class="checkbox-label">
                     <input type="checkbox" id="useNumbers" checked>
-                    <span>Incluir Números (0-9)</span>
+                    <span class="checkbox-custom"></span>
+                    <span class="label-text">Números (0-9)</span>
                 </label>
 
                 <label class="checkbox-label">
                     <input type="checkbox" id="useSpecialChars" checked>
-                    <span>Incluir Caracteres Especiais (!@#$%^&*)</span>
+                    <span class="checkbox-custom"></span>
+                    <span class="label-text">Caracteres Especiais (!@#$%^&*)</span>
                 </label>
 
                 <label class="checkbox-label">
                     <input type="checkbox" id="useLowercase" checked>
-                    <span>Incluir Letras Minúsculas (a-z)</span>
+                    <span class="checkbox-custom"></span>
+                    <span class="label-text">Letras Minúsculas (a-z)</span>
                 </label>
 
                 <label class="checkbox-label">
                     <input type="checkbox" id="useUppercase" checked>
-                    <span>Incluir Letras Maiúsculas (A-Z)</span>
+                    <span class="checkbox-custom"></span>
+                    <span class="label-text">Letras Maiúsculas (A-Z)</span>
                 </label>
             </div>
 
             <div class="button-group">
-                <button id="generateBtn" class="btn btn-primary">Gerar Senha</button>
-                <button id="copyBtn" class="btn btn-secondary">Copiar</button>
+                <button id="generateBtn" class="btn btn-primary">
+                    <span class="btn-icon">⚡</span>
+                    <span>Gerar Senha</span>
+                </button>
+                <button id="copyBtn" class="btn btn-secondary">
+                    <span class="btn-icon">📋</span>
+                    <span>Copiar</span>
+                </button>
+                <button id="refreshBtn" class="btn btn-tertiary">
+                    <span class="btn-icon">🔄</span>
+                    <span>Renovar</span>
+                </button>
             </div>
 
             <div class="result-group">
-                <input type="text" id="passwordDisplay" readonly placeholder="Sua senha será exibida aqui" class="password-display">
+                <div class="password-display-wrapper">
+                    <input type="text" id="passwordDisplay" readonly placeholder="Sua senha será exibida aqui" class="password-display">
+                    <span class="password-length-indicator" id="lengthIndicator">(12)</span>
+                </div>
                 <p id="copyMessage" class="copy-message"></p>
             </div>
 
             <div class="info-group">
-                <p><strong>Força da Senha:</strong> <span id="passwordStrength" class="strength-text">-</span></p>
+                <div class="strength-info">
+                    <div>
+                        <p class="strength-label">Força da Senha:</p>
+                        <p class="strength-value"><span id="passwordStrength" class="strength-text">-</span></p>
+                    </div>
+                    <div class="strength-percentage" id="strengthPercentage">0%</div>
+                </div>
                 <div class="strength-bar">
                     <div id="strengthIndicator" class="strength-indicator"></div>
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="feature-item">
+                    <span class="feature-icon">🛡️</span>
+                    <span class="feature-text">100% Local</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">🔒</span>
+                    <span class="feature-text">Criptografia Forte</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">⚡</span>
+                    <span class="feature-text">Instantâneo</span>
                 </div>
             </div>
         </div>
